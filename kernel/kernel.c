@@ -82,13 +82,25 @@ static const char keyboard_map[128] = {
 #define INPUT_MAX 128
 char input_buffer[INPUT_MAX];
 unsigned int input_length = 0;
+
+// st compare
+int equal(const char *a, const char *b){
+    while (*a && *a == *b){ // pointer compare
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
+
 void kernel_main(void){
 // main for the kernel, currently prints a dummy msg
         clear_screen();
+
+        // strt up msg
         print("Welcome to DinoOS!\n");
         print("System Initialized!");
+        print("\n> "); // chevron 
         
-        print("\n> ");
         // scroll test
 
         /*
@@ -123,11 +135,17 @@ void kernel_main(void){
                             print("\b");
                         }
                     } else if (character == '\n'){ // enter
-                        print("\n> ");
+                        print("\n");
+                            if(equal(input_buffer, "help")) {
+                                print("Commands: help\n");
+                            }
+
+                        print("> ");
+
                         input_length = 0;
                         input_buffer[0] = '\0';
                             
-                    } else if (character != 0 && input_length < INPUT_MAX - 1){
+                    } else if (character != 0 && input_length < INPUT_MAX - 1){ // any other valid character
                         input_buffer[input_length++] = character;
                         input_buffer[input_length] = '\0';
                         
