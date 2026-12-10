@@ -112,6 +112,19 @@ void cpu_info(void) {
     print("\n");
 
 }
+// printing numbers
+void print_num(unsigned int n){
+    char buf[11];
+    int i = 10;
+    buf[i] = '\0';
+
+    do{
+        buf[--i] = '0' + n % 10;
+        n /= 10;
+    } while(n);
+
+    print(buf + i);
+}
 
 // memory info
 void mem_info(unsigned int magic, unsigned int *info){
@@ -120,6 +133,7 @@ void mem_info(unsigned int magic, unsigned int *info){
         return;
     }
 }
+
 
 void kernel_main(unsigned int magic, unsigned int *info){
 // main for the kernel, currently prints a dummy msg
