@@ -13,14 +13,15 @@ void print(const char *msg){
 // print that tmp, while char aint a null term
         for (int i = 0; msg[i] != '\0'; i++){
             vid[cursor] = 0x0F00 | msg[i];
+            cursor++;
         }
-        cursor++; 
+         
 }
 
 void kernel_main(void){
 // main for the kernel, currently prints a dummy msg
-        clear_screen()
-        print("System Initialized!")
+        clear_screen();
+        print("System Initialized!");
         
         
         
