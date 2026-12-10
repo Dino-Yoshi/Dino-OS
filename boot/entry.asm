@@ -16,3 +16,7 @@ cld
 mov esp,stack_top
 call kernel_main
 
+halt_loop:
+    hlt
+    jmp halt_loop
+
