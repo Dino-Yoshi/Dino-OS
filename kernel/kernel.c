@@ -48,11 +48,14 @@ void kernel_main(void){
         print("System Initialized!");
 
         // scroll test
+
+        /*
         for (int i = 0; i < 30; i++){
             print("Scrolling Test!\n");
         }
 
         print("Scrolling Complete.\n");
+        */
 
 
         
