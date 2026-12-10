@@ -91,12 +91,26 @@ int equal(const char *a, const char *b){
     }
     return *a == *b;
 }
-
+// info of cpu
 void cpu_info(void) {
     unsigned int a, b, c, d;
+    // assembly for each int
     __asm__ volatile ("cpuid"
         : "=a"(a), "=b"(b), "=c"(c), "=d"(d)
         : "a"(0));
+    /* potentially unsafe
+    unsigned int *p = (unsigned int *)vendor;
+    p[0] = b;
+    p[1] = d;
+    p[2] = c;
+    vendor[12] = '\0';
+    */
+
+    unsigned int vendor[4] = {b,d,c,0};
+    print("CPU vendor: ");
+    print((char*)vendor);
+    print("\n");
+
 }
 
 void kernel_main(void){
@@ -144,7 +158,7 @@ void kernel_main(void){
                     } else if (character == '\n'){ // enter
                         print("\n"); // is whatever in the input buffer a command we know?j
                             if(equal(input_buffer, "help")) { 
-                                print("Commands: help, clear, about, echo\n");
+                                print("Commands: help, clear, about, echo, cpu\n");
                             } else if (equal(input_buffer, "clear")){
                                 clear_screen();
                             } else if (equal(input_buffer, "about")){
@@ -159,6 +173,8 @@ void kernel_main(void){
                                         input_buffer[4] == ' '){
                                 print(input_buffer + 5);
                                 print("\n"); // non-empty case
+                            } else if (equal(input_buffer, "cpu")){
+                                cpu_info();
                             } else if (input_length > 0){
                                 print("Unknown command.\n");
                             }
