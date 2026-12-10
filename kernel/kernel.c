@@ -135,13 +135,23 @@ void kernel_main(void){
                             print("\b");
                         }
                     } else if (character == '\n'){ // enter
-                        print("\n");
-                            if(equal(input_buffer, "help")) {
-                                print("Commands: help, clear, about\n");
+                        print("\n"); // is whatever in the input buffer a command we know?j
+                            if(equal(input_buffer, "help")) { 
+                                print("Commands: help, clear, about, echo\n");
                             } else if (equal(input_buffer, "clear")){
                                 clear_screen();
                             } else if (equal(input_buffer, "about")){
                                 print("DinoOS v0.1\n");
+
+                            } else if (equal(input_buffer, "echo")){
+                                print("\n");
+                            } else if ( input_buffer[0] == 'e' &&
+                                        input_buffer[1] == 'c' &&
+                                        input_buffer[2] == 'h' &&
+                                        input_buffer[3] == 'o' &&
+                                        input_buffer[4] == ' '){
+                                print(input_buffer + 5);
+                                print("\n");
                             } else if (input_length > 0){
                                 print("Unknown command.\n");
                             }
