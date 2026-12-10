@@ -78,6 +78,10 @@ static const char keyboard_map[128] = {
     [0x1C] = '\n'
 };
 
+// user input buffer
+#define INPUT_MAX 128
+char input_buffer[INPUT_MAX];
+unsigned int input_length = 0;
 void kernel_main(void){
 // main for the kernel, currently prints a dummy msg
         clear_screen();
@@ -110,12 +114,24 @@ void kernel_main(void){
                 if (!(scancode & 0x80)) {
                     // get char 
                    char character = keyboard_map[scancode];
-                    // if valid press
-                    if ( character != 0) {
-                        // print char
-                       char text[2] = {character, '\0'}; 
+                    // specifically for user input of 128 characters, no more no less. bounded input.
+                    if (character == '\b') {
+                        if (input_length > 0) {
+                            input_length--;
+                            input_buffer[input_length] = '\0';
+                            print("\b");
+                        }
+                    } else if (character == '\n'){
+                        print("\n");
+                        input_length = 0;
+                        input_buffer[0] = '\0';
+                            
+                    } else if (character != 0 && input_length < INPUT_MAX - 1){
+                        input_buffer[input_length++] = character;
+                        input_buffer[input_length] = '\0';
+                        
+                        char text[2] = {character, '\0'};
                         print(text);
-                    }
                 }
             }
         }
@@ -126,4 +142,4 @@ void kernel_main(void){
         
         
     }
-
+}
