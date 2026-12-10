@@ -32,6 +32,12 @@ void print(const char *msg){
             if (msg[i] == '\n'){
                 // if new line move cursor to next row.
                 cursor = ((cursor / 80) + 1) * 80;
+            } else if (msg[i] == '\b'){  // delete and newline support
+                if (cursor > 0) {
+                    cursor--;
+                    vid[cursor] = 0x0F20; //reset it to default
+                }
+
             } else{ 
                 vid[cursor] = 0x0F00 | msg[i];
                 cursor++;
@@ -68,7 +74,8 @@ static const char keyboard_map[128] = {
     [0x30] = 'b', [0x31] = 'n',
     [0x32] = 'm', [0x33] = ',',
     [0x34] = '.', [0x35] = '/',
-    [0x39] = ' '
+    [0x39] = ' ', [0x0E] = '\b',
+    [0x1C] = '\n'
 };
 
 void kernel_main(void){
