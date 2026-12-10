@@ -87,7 +87,8 @@ void kernel_main(void){
         clear_screen();
         print("Welcome to DinoOS!\n");
         print("System Initialized!");
-
+        
+        print("\n> ");
         // scroll test
 
         /*
@@ -115,14 +116,14 @@ void kernel_main(void){
                     // get char 
                    char character = keyboard_map[scancode];
                     // specifically for user input of 128 characters, no more no less. bounded input.
-                    if (character == '\b') {
+                    if (character == '\b') { // bkspace
                         if (input_length > 0) {
                             input_length--;
                             input_buffer[input_length] = '\0';
                             print("\b");
                         }
-                    } else if (character == '\n'){
-                        print("\n");
+                    } else if (character == '\n'){ // enter
+                        print("\n> ");
                         input_length = 0;
                         input_buffer[0] = '\0';
                             
