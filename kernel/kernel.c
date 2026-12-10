@@ -137,8 +137,15 @@ void kernel_main(void){
                     } else if (character == '\n'){ // enter
                         print("\n");
                             if(equal(input_buffer, "help")) {
-                                print("Commands: help\n");
+                                print("Commands: help, clear, about\n");
+                            } else if (equal(input_buffer, "clear")){
+                                clear_screen();
+                            } else if (equal(input_buffer, "about")){
+                                print("DinoOS v0.1\n");
+                            } else if (input_length > 0){
+                                print("Unknown command.\n");
                             }
+
 
                         print("> ");
 
