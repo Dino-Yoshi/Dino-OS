@@ -12,7 +12,7 @@ void kernel_main(void){
         const char *msg = "Welcome to DinoOS!";
 
         // print that tmp, while char aint a null term
-        for (int i = 0; i != '\0'; i++){
+        for (int i = 0; msg[i] != '\0'; i++){
             vid[i] = 0x0F00 | msg[i];
         }
 
