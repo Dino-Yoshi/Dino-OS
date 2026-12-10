@@ -113,6 +113,14 @@ void cpu_info(void) {
 
 }
 
+// memory info
+void mem_info(unsigned int magic, unsigned int *info){
+    if (magic != 0x2BAD002 || !info || !(info[0] & 1)){
+        print("Memory info unavailable\n");
+        return;
+    }
+}
+
 void kernel_main(unsigned int magic, unsigned int *info){
 // main for the kernel, currently prints a dummy msg
         clear_screen();
