@@ -1,0 +1,11 @@
+# any obj file
+*.o
+
+# any compiled kernel
+*.elf
+
+# any iso
+*.iso
+
+# anything in build dir
+build/
