@@ -113,7 +113,7 @@ void cpu_info(void) {
 
 }
 
-void kernel_main(void){
+void kernel_main(unsigned int magic, unsigned int *info){
 // main for the kernel, currently prints a dummy msg
         clear_screen();
 
