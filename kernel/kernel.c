@@ -83,13 +83,20 @@ static const char keyboard_map[128] = {
 char input_buffer[INPUT_MAX];
 unsigned int input_length = 0;
 
-// st compare
+// str compare
 int equal(const char *a, const char *b){
     while (*a && *a == *b){ // pointer compare
         a++;
         b++;
     }
     return *a == *b;
+}
+
+void cpu_info(void) {
+    unsigned int a, b, c, d;
+    __asm__ volatile ("cpuid"
+        : "=a"(a), "=b"(b), "=c"(c), "=d"(d)
+        : "a"(0));
 }
 
 void kernel_main(void){
@@ -143,15 +150,15 @@ void kernel_main(void){
                             } else if (equal(input_buffer, "about")){
                                 print("DinoOS v0.1\n");
 
-                            } else if (equal(input_buffer, "echo")){
-                                print("\n");
+                            } else if (equal(input_buffer, "echo")){ // echo command
+                                print("\n"); // empty case
                             } else if ( input_buffer[0] == 'e' &&
                                         input_buffer[1] == 'c' &&
                                         input_buffer[2] == 'h' &&
                                         input_buffer[3] == 'o' &&
                                         input_buffer[4] == ' '){
                                 print(input_buffer + 5);
-                                print("\n");
+                                print("\n"); // non-empty case
                             } else if (input_length > 0){
                                 print("Unknown command.\n");
                             }
