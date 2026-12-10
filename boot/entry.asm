@@ -14,9 +14,15 @@ _start:
 cli
 cld
 mov esp,stack_top
+
+; passing multiboot info 
+sub esp, 8 ; stack align
+push ebx ; info ptr
+push eax ; multiboot sig
 call kernel_main
 
 halt_loop:
     hlt
     jmp halt_loop
+
 
