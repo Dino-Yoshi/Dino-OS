@@ -11,12 +11,12 @@ void clear_screen(void){
 // scroll funcionality
 void scroll(void){
     // row shifting
-    for (int i = 0; i < 1919; i++){
+    for (int i = 0; i < 1920; i++){
         vid[i] = vid[i+80];
     }
     // col shift
-    for (int i = 1920; i< 1999; i++){
-        vid[i] = 0x0F20
+    for (int i = 1920; i< 2000; i++){
+        vid[i] = 0x0F20;
     }
     cursor = 1920;
 
@@ -34,6 +34,9 @@ void print(const char *msg){
                 vid[cursor] = 0x0F00 | msg[i];
                 cursor++;
             }
+            if (cursor >= 2000) {
+                scroll();
+            }
         }
          
 }
@@ -43,6 +46,15 @@ void kernel_main(void){
         clear_screen();
         print("Welcome to DinoOS!\n");
         print("System Initialized!");
+
+        // scroll test
+        for (int i = 0; i < 30; i++){
+            print("Scrolling Test!\n");
+        }
+
+        print("Scrolling Complete.\n");
+
+
         
         
         
