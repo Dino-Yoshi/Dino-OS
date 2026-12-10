@@ -8,6 +8,20 @@ void clear_screen(void){
         }
         cursor = 0; // reset cursor after screen wipe
 }
+// scroll funcionality
+void scroll(void){
+    // row shifting
+    for (int i = 0; i < 1919; i++){
+        vid[i] = vid[i+80];
+    }
+    // col shift
+    for (int i = 1920; i< 1999; i++){
+        vid[i] = 0x0F20
+    }
+    cursor = 1920;
+
+
+}
 
 void print(const char *msg){
 // print that tmp, while char aint a null term
