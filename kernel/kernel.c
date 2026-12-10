@@ -128,10 +128,18 @@ void print_num(unsigned int n){
 
 // memory info
 void mem_info(unsigned int magic, unsigned int *info){
-    if (magic != 0x2BAD002 || !info || !(info[0] & 1)){
+    if (magic != 0x2BADB002 || !info || !(info[0] & 1)){ // if any of the memory values are invalid
         print("Memory info unavailable\n");
         return;
     }
+
+    // otherwise print the memory statsj
+    print("Lower mem: ");
+    print_num(info[1]);
+    print(" KiB\n");
+    print("Upper mem: ");
+    print_num(info[2]);
+    print(" KiB\n");
 }
 
 
@@ -180,11 +188,11 @@ void kernel_main(unsigned int magic, unsigned int *info){
                     } else if (character == '\n'){ // enter
                         print("\n"); // is whatever in the input buffer a command we know?j
                             if(equal(input_buffer, "help")) { 
-                                print("Commands: help, clear, about, echo, cpu\n");
+                                print("Commands: help, clear, about, echo, cpu, mem\n");
                             } else if (equal(input_buffer, "clear")){
-                                clear_screen();
+                                clear_screen(); // call resp fun
                             } else if (equal(input_buffer, "about")){
-                                print("DinoOS v0.1\n");
+                                print("DinoOS v0.1\n"); 
 
                             } else if (equal(input_buffer, "echo")){ // echo command
                                 print("\n"); // empty case
@@ -196,7 +204,9 @@ void kernel_main(unsigned int magic, unsigned int *info){
                                 print(input_buffer + 5);
                                 print("\n"); // non-empty case
                             } else if (equal(input_buffer, "cpu")){
-                                cpu_info();
+                                cpu_info(); // call resp func
+                            } else if (equal(input_buffer, "mem")){
+                                mem_info(magic, info); // call resp func
                             } else if (input_length > 0){
                                 print("Unknown command.\n");
                             }
