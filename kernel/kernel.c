@@ -3,12 +3,20 @@
 volatile unsigned short *vid = (volatile unsigned short *)0xB8000; // video pointer
 int cursor = 0; // cursor
 
+void move_cursor(void){
+    outb(0x3D4, 0x0F);
+    outb(0x3d5, cursor & 0xFF);
+    outb(0x3D4, 0x0E);
+    outb(0x3D5, cursor >> 8);
+}
+
 void clear_screen(void){
 // clear screen
         for (int i = 0; i < 2000; i++){
             vid[i] = 0x0F20;
         }
         cursor = 0; // reset cursor after screen wipe
+        move_cursor();
 }
 // scroll funcionality
 void scroll(void){
@@ -46,6 +54,7 @@ void print(const char *msg){
                 scroll();
             }
         }
+    move_cursor();
          
 }
 // look up table for keyboard mapping...
