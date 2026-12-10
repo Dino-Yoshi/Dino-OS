@@ -12,8 +12,14 @@ void clear_screen(void){
 void print(const char *msg){
 // print that tmp, while char aint a null term
         for (int i = 0; msg[i] != '\0'; i++){
-            vid[cursor] = 0x0F00 | msg[i];
-            cursor++;
+
+            if (msg[i] == '\n'){
+                // if new line move cursor to next row.
+                cursor = ((cursor / 80) + 1) * 80;
+            } else{ 
+                vid[cursor] = 0x0F00 | msg[i];
+                cursor++;
+            }
         }
          
 }
@@ -21,6 +27,7 @@ void print(const char *msg){
 void kernel_main(void){
 // main for the kernel, currently prints a dummy msg
         clear_screen();
+        print("Welcome to DinoOS!\n");
         print("System Initialized!");
         
         
